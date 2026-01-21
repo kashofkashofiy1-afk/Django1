@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Taomlar Menusi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #fff5f5; }
+        .card { border: none; border-radius: 15px; transition: 0.3s; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .header-bg { background: #e63946; color: white; padding: 40px 0; border-radius: 0 0 50px 50px; margin-bottom: 30px; }
+    </style>
+</head>
+<body>
+    <div class="header-bg text-center">
+        <h1>🍕 Milliy va Yevropa Taomlari</h1>
+        <p>Eng mazzali taomlar faqat bizda!</p>
+    </div>
+
+    <div class="container">
+        <div class="text-end mb-4">
+            <a href="{% url 'taom_create' %}" class="btn btn-danger">+ Yangi Taom Qo'shish</a>
+        </div>
+
+        <div class="row">
+            {% for taom in taomlar %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 p-3 shadow-sm">
+                    <div class="card-body text-center">
+                        <h4 class="card-title text-danger">{{ taom.nomi }}</h4>
+                        <p class="text-muted">⚡ {{ taom.kaloriya }} kkal | 🕒 {{ taom.tayyorlanish_vaqti }} daqiqa</p>
+                        <h3 class="text-dark">{{ taom.narxi }} so'm</h3>
+                    </div>
+                    <div class="card-footer bg-transparent border-0 d-flex justify-content-between">
+                        <a href="{% url 'taom_update' taom.pk %}" class="btn btn-outline-warning btn-sm">Tahrirlash</a>
+                        <a href="{% url 'taom_delete' taom.pk %}" class="btn btn-outline-danger btn-sm">O'chirish</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <h3>Hozircha menu bo'sh.</h3>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-5 mb-5">
+            <a href="{% url 'uylar_list' %}" class="btn btn-primary">🏠 Uylar bo'limiga o'tish</a>
+        </div>
+    </div>
+</body>
+</html>
