@@ -1,30 +1,31 @@
+from .models import Uylar,Taomlar
+
 from django.shortcuts import render,redirect, get_object_or_404
 from django.views import View
 
-from .models import Uylar,Taomlar
 
 
 class UyView(View):
     def get(self, request,pk):
         uy = get_object_or_404(Uylar,pk=pk)
-        return render(request,'index.html',{'uy':uy})
+        return render(request,'uylar_list.html',{'uy':uy})
 
 
 
 class UyCreateView(View):
-    def get(self,request):
-        return render(request,'index.html')
+    def get(self, request):
+        return render(request, 'uy_form.html')
 
-    def post(self,request):
+    def post(self, request):
         manzil = request.POST.get('manzil')
-        xonalar_soni = request.POST.get('xonalar_soni')
+        xonalar = request.POST.get('xonalar_soni')
         narxi = request.POST.get('narxi')
         kvadrati = request.POST.get('kvadrati')
         turi = request.POST.get('turi')
 
         Uylar.objects.create(
             manzil=manzil,
-            xonalar_soni=xonalar_soni,
+            xonalar_soni=xonalar,
             narxi=narxi,
             kvadrati=kvadrati,
             turi=turi
@@ -33,10 +34,12 @@ class UyCreateView(View):
 
 
 
+
+
 class UyUpdateView(View):
     def get(self,request,pk):
         uy = get_object_or_404(Uylar,pk=pk)
-        return render(request, 'index.html', {'uy': uy})
+        return render(request, 'uylar_list.html', {'uy': uy})
 
     def post(self,request,pk):
         uy = get_object_or_404(Uylar,pk=pk)

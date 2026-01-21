@@ -22,4 +22,5 @@ urlpatterns = [
 
     path('uy/ochirish/<int:pk>/', UyDeleteView.as_view(), name='uy_delete'),
     path('taom/ochirish/<int:pk>/', TaomDeleteView.as_view(), name='taom_delete'),
+    path('', UyListView.as_view(), name='home')
 ]
