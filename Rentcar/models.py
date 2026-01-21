@@ -4,8 +4,8 @@ from  django.db import models
 class Uylar(models.Model):
     manzil = models.CharField(max_length=100)
     xonalar_soni = models.IntegerField()
-    narxi = models.DecimalField(max_digits=10, decimal_places=2)
     kvadrati = models.IntegerField()
+    narxi = models.DecimalField(max_digits=10, decimal_places=2)
 
     TUR_CHOICES = [
         ('hovli', 'Hovli'),
